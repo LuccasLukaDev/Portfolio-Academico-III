@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Formacao {
+  id          Int     @id @default(autoincrement())
+  instituicao String
+  nivel       String
+  curso       String
+  inicio      Int
+  fim         Int?
+  atual       Boolean @default(false)
+}
+
+model Curso {
+  id           Int     @id @default(autoincrement())
+  nome         String
+  cargaHoraria Int?
+  ano          Int?
+  imagem       String  @default("/img/noimg.png")
+}
+
+model Projeto {
+  id          Int    @id @default(autoincrement())
+  nome        String
+  descricao   String
+  tecnologias String @default("")
+  link        String @default("")
+  imagem      String @default("/img/noimg.png")
+}
+
+model Competencia {
+  id     Int    @id @default(autoincrement())
+  nome   String
+  tipo   String
+  imagem String @default("")
+}
+
+model Link {
+  id        Int    @id @default(autoincrement())
+  nome      String
+  descricao String @default("")
+  url       String
+  icone     String @default("fa-solid fa-link")
+}

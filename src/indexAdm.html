@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Portfólio</title>
+    <link rel="stylesheet" href="styleAdm.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="topbar">
+    <h1>// <span>painel</span> admin</h1>
+    <a class="btn-voltar" href="/"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+</div>
+
+<div class="tabs">
+    <button class="tab ativo" onclick="trocarTab(this,'formacao')"><i class="fa-solid fa-graduation-cap"></i> Formação</button>
+    <button class="tab" onclick="trocarTab(this,'cursos')"><i class="fa-solid fa-certificate"></i> Cursos</button>
+    <button class="tab" onclick="trocarTab(this,'projetos')"><i class="fa-solid fa-code"></i> Projetos</button>
+    <button class="tab" onclick="trocarTab(this,'competencias')"><i class="fa-solid fa-brain"></i> Competências</button>
+    <button class="tab" onclick="trocarTab(this,'links')"><i class="fa-solid fa-link"></i> Links</button>
+</div>
+
+<div class="paineis">
+
+    <!-- FORMAÇÃO -->
+    <div class="painel ativo" id="painel-formacao">
+        <div class="painel-header">
+            <div class="painel-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h2>Adicionar Formação</h2>
+        </div>
+        <div class="msg-area"><div id="msgFormacao"></div></div>
+        <div class="form-grid">
+            <div class="form-group full">
+                <label>Instituição</label>
+                <input type="text" id="instituicao" placeholder="Ex: FATEC - Centro Paula Souza">
+            </div>
+            <div class="form-group">
+                <label>Nível</label>
+                <input type="text" id="nivel" placeholder="Superior, Técnico...">
+            </div>
+            <div class="form-group">
+                <label>Curso</label>
+                <input type="text" id="curso" placeholder="Nome do curso">
+            </div>
+            <div class="form-group">
+                <label>Ano Início</label>
+                <input type="number" id="inicio" placeholder="2024">
+            </div>
+            <div class="form-group">
+                <label>Ano Final</label>
+                <input type="number" id="fim" placeholder="2028">
+            </div>
+            <div class="form-group full">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="atual">
+                    <label for="atual">Atualmente cursando</label>
+                </div>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="btn-salvar" onclick="adicionarFormacao()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+        </div>
+    </div>
+
+    <!-- CURSOS -->
+    <div class="painel" id="painel-cursos">
+        <div class="painel-header">
+            <div class="painel-icon"><i class="fa-solid fa-certificate"></i></div>
+            <h2>Adicionar Certificado</h2>
+        </div>
+        <div class="msg-area"><div id="msgCurso"></div></div>
+        <div class="form-grid">
+            <div class="form-group full">
+                <label>Nome do Curso</label>
+                <input type="text" id="nomeCurso" placeholder="Ex: Escola de Inovadores">
+            </div>
+            <div class="form-group">
+                <label>Carga Horária (h)</label>
+                <input type="number" id="cargaHoraria" placeholder="40">
+            </div>
+            <div class="form-group">
+                <label>Ano</label>
+                <input type="number" id="anoCurso" placeholder="2025">
+            </div>
+            <div class="form-group full">
+                <label>Imagem do Certificado</label>
+                <input type="file" id="imagemCurso" accept="image/*">
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="btn-salvar" onclick="adicionarCurso()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+        </div>
+    </div>
+
+    <!-- PROJETOS -->
+    <div class="painel" id="painel-projetos">
+        <div class="painel-header">
+            <div class="painel-icon"><i class="fa-solid fa-code"></i></div>
+            <h2>Adicionar Projeto</h2>
+        </div>
+        <div class="msg-area"><div id="msgProjeto"></div></div>
+        <div class="form-grid">
+            <div class="form-group full">
+                <label>Imagem do Projeto</label>
+                <input type="file" id="imagemProjeto" accept="image/*">
+            </div>
+            <div class="form-group full">
+                <label>Nome</label>
+                <input type="text" id="nomeProjeto" placeholder="Ex: Dashboard IBGE">
+            </div>
+            <div class="form-group full">
+                <label>Descrição</label>
+                <input type="text" id="descricaoProjeto" placeholder="Descrição do projeto...">
+            </div>
+            <div class="form-group">
+                <label>Tecnologias</label>
+                <input type="text" id="tecnologiasProjeto" placeholder="HTML, CSS, JavaScript">
+            </div>
+            <div class="form-group">
+                <label>Link do Repositório</label>
+                <input type="url" id="linkProjeto" placeholder="https://github.com/...">
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="btn-salvar" onclick="adicionarProjeto()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+        </div>
+    </div>
+
+    <!-- COMPETÊNCIAS -->
+    <div class="painel" id="painel-competencias">
+        <div class="painel-header">
+            <div class="painel-icon"><i class="fa-solid fa-brain"></i></div>
+            <h2>Adicionar Competência</h2>
+        </div>
+        <div class="msg-area"><div id="msgCompetencia"></div></div>
+        <div class="form-grid">
+            <div class="form-group full">
+                <label>Categoria</label>
+                <select id="tipoCompetencia" onchange="alternarCamposCompetencia()">
+                    <option value="frontend">Front-end</option>
+                    <option value="backend">Back-end</option>
+                    <option value="devops">Nuvem & DevOps</option>
+                    <option value="mobile">Mobile</option>
+                    <option value="interpessoais">Interpessoal (Soft Skill)</option>
+                </select>
+            </div>
+            <div class="form-group full" id="campoImagem">
+                <label>Imagem da Tecnologia</label>
+                <input type="file" id="imagemCompetencia" accept="image/*">
+            </div>
+            <div class="form-group full" id="campoNome" style="display:none;">
+                <label>Competência</label>
+                <input type="text" id="nomeCompetencia" placeholder="Ex: Trabalho em equipe">
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="btn-salvar" onclick="adicionarCompetencia()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+        </div>
+    </div>
+
+    <!-- LINKS -->
+    <div class="painel" id="painel-links">
+        <div class="painel-header">
+            <div class="painel-icon"><i class="fa-solid fa-link"></i></div>
+            <h2>Adicionar Link</h2>
+        </div>
+        <div class="msg-area"><div id="msgLink"></div></div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Nome</label>
+                <input type="text" id="nomeLink" placeholder="Ex: LinkedIn">
+            </div>
+            <div class="form-group">
+                <label>Descrição</label>
+                <input type="text" id="descricaoLink" placeholder="Perfil profissional">
+            </div>
+            <div class="form-group full">
+                <label>URL</label>
+                <input type="url" id="urlLink" placeholder="https://...">
+            </div>
+            <div class="form-group full">
+                <label>Ícone Font Awesome</label>
+                <input type="text" id="iconeLink" placeholder="fa-brands fa-linkedin">
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="btn-salvar" onclick="adicionarLink()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function trocarTab(el, id) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('ativo'));
+    document.querySelectorAll('.painel').forEach(p => p.classList.remove('ativo'));
+    el.classList.add('ativo');
+    document.getElementById('painel-' + id).classList.add('ativo');
+}
+</script>
+<script src="scriptAdm.js"></script>
+</body>
+</html>
